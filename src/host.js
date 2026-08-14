@@ -34,7 +34,7 @@ return {
         return { ok: false, error: 'web 服务不可用，无法访问 GitHub' }
       }
       const raw = args && args.query ? String(args.query).trim() : ''
-      const query = raw || 'deepseek-harness OR dsh-plugin OR "dsh" plugin'
+      const query = raw || 'deepseek harness plugin'
       const url = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(query) +
         '&sort=stars&order=desc&per_page=30'
       try {

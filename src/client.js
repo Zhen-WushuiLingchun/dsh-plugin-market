@@ -188,7 +188,7 @@ return {
       },
         React.createElement('input', {
           className: 'dsh-market-search-input', type: 'text',
-          placeholder: '搜索 GitHub 仓库，例如 deepseek-harness \u2026',
+          placeholder: '搜索 GitHub 仓库，例如 deepseek harness plugin \u2026',
           value: query,
           onChange: (e) => setQuery(e.target.value),
         }),

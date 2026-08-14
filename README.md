@@ -1,8 +1,27 @@
 # DSH 插件市场
 
+[![npm version](https://img.shields.io/npm/v/%40hydrogenoxide18%2Fdsh-plugin-market?color=6c63ff)](https://www.npmjs.com/package/@hydrogenoxide18/dsh-plugin-market)
+[![GitHub license](https://img.shields.io/github/license/Zhen-WushuiLingchun/dsh-plugin-market)](./LICENSE)
+
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web GUI 的持久化 Cordis 插件市场。它在“工作区”标题右侧、搜索/筛选/添加工作区之后放置一个 VS Code 风格的扩展图标，点击后从 GitHub 搜索 DSH 插件。
 
 选择仓库并点击“安装”后，市场不会自行执行陌生仓库代码。它会在当前工作区创建一个新会话，把仓库地址、简介和一段 fail-closed 安装提示发送给 DSH 智能体，由智能体先审计 README 和插件结构，再执行并验证安装。
+
+## 界面预览
+
+插件市场以第 4 个动作图标进入，不占用工作区列表，也不会在 Settings 上方增加常驻按钮。
+
+![工作区标题栏中的插件市场入口](https://raw.githubusercontent.com/Zhen-WushuiLingchun/dsh-plugin-market/main/docs/images/workspace-entry.svg)
+
+面板直接搜索 GitHub 仓库，并展示简介、Star 数、语言和安装入口。
+
+![插件市场搜索面板](https://raw.githubusercontent.com/Zhen-WushuiLingchun/dsh-plugin-market/main/docs/images/market-panel.svg)
+
+## 安装工作流
+
+“安装”不会直接执行仓库代码，而是把仓库信息和约束提示交给当前工作区的新 DSH 会话。
+
+![插件市场安装工作流](https://raw.githubusercontent.com/Zhen-WushuiLingchun/dsh-plugin-market/main/docs/images/install-flow.svg)
 
 ## 安装
 

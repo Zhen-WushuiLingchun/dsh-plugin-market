@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680" role="img" aria-labelledby="title desc">
+  <title id="title">DSH 插件市场面板</title>
+  <desc id="desc">市场面板包含 GitHub 搜索框、仓库结果和安装按钮。</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1222"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2029"/>
+      <stop offset="1" stop-color="#151820"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="680" rx="30" fill="url(#page)"/>
+  <path d="M0 514C181 399 321 611 516 488S780 244 1100 350V680H0Z" fill="#263f80" opacity=".22"/>
+
+  <g opacity=".58" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif">
+    <text x="58" y="82" fill="#dce3f2" font-size="24" font-weight="600">工作区</text>
+    <rect x="42" y="110" width="380" height="58" rx="14" fill="#252b38"/>
+    <rect x="42" y="187" width="380" height="46" rx="12" fill="#151b27"/>
+    <rect x="42" y="247" width="330" height="20" rx="10" fill="#2b3343"/>
+    <rect x="42" y="286" width="360" height="20" rx="10" fill="#222a38"/>
+    <rect x="42" y="325" width="310" height="20" rx="10" fill="#222a38"/>
+  </g>
+
+  <rect x="460" y="0" width="640" height="680" rx="0 30 30 0" fill="url(#panel)" stroke="#363b48"/>
+  <text x="502" y="60" fill="#f7f8fb" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" font-size="28" font-weight="700">插件市场</text>
+  <text x="502" y="92" fill="#9da7b8" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" font-size="18">发现并安装 GitHub 上的 DSH 插件</text>
+  <path d="M1045 46l22 22m0-22-22 22" stroke="#a8b0be" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="500" y="122" width="448" height="58" rx="12" fill="#10131a" stroke="#3a4050"/>
+  <text x="524" y="158" fill="#737d90" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" font-size="18">搜索 GitHub 仓库，例如 deepseek harness plugin</text>
+  <rect x="962" y="122" width="96" height="58" rx="12" fill="#3979e8"/>
+  <text x="1010" y="158" text-anchor="middle" fill="white" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" font-size="19" font-weight="600">搜索</text>
+
+  <g font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif">
+    <g transform="translate(500 216)">
+      <rect width="558" height="116" rx="14" fill="#20242e" stroke="#353b49"/>
+      <text x="20" y="32" fill="#f1f4fa" font-size="20" font-weight="700">deepseek-ai/deepseek-harness</text>
+      <text x="20" y="60" fill="#b8c0ce" font-size="16">DeepSeek Harness: Everything is a Plugin.</text>
+      <text x="20" y="88" fill="#8d97aa" font-size="15">★ 89k · TypeScript</text>
+      <rect x="466" y="40" width="72" height="40" rx="10" fill="#273b63" stroke="#4f83e6"/>
+      <text x="502" y="66" text-anchor="middle" fill="#e7efff" font-size="16" font-weight="600">安装</text>
+    </g>
+    <g transform="translate(500 348)">
+      <rect width="558" height="116" rx="14" fill="#20242e" stroke="#353b49"/>
+      <text x="20" y="32" fill="#f1f4fa" font-size="20" font-weight="700">zhu1090093659/dsh-web-ui</text>
+      <text x="20" y="60" fill="#b8c0ce" font-size="16">Plugin and skin collection for DeepSeek Harness.</text>
+      <text x="20" y="88" fill="#8d97aa" font-size="15">★ 1.6k · TypeScript</text>
+      <rect x="466" y="40" width="72" height="40" rx="10" fill="#273b63" stroke="#4f83e6"/>
+      <text x="502" y="66" text-anchor="middle" fill="#e7efff" font-size="16" font-weight="600">安装</text>
+    </g>
+    <g transform="translate(500 480)">
+      <rect width="558" height="116" rx="14" fill="#20242e" stroke="#353b49"/>
+      <text x="20" y="32" fill="#f1f4fa" font-size="20" font-weight="700">liustack/modlens</text>
+      <text x="20" y="60" fill="#b8c0ce" font-size="16">Vision bridge for DeepSeek Harness agents.</text>
+      <text x="20" y="88" fill="#8d97aa" font-size="15">★ 1.1k · TypeScript</text>
+      <rect x="466" y="40" width="72" height="40" rx="10" fill="#273b63" stroke="#4f83e6"/>
+      <text x="502" y="66" text-anchor="middle" fill="#e7efff" font-size="16" font-weight="600">安装</text>
+    </g>
+  </g>
+  <text x="500" y="636" fill="#9099aa" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" font-size="16">安装将在当前工作区的新会话中交给 DSH 智能体</text>
+</svg>

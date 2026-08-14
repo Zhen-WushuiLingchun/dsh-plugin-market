@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">DSH 插件市场安装流程</title>
+  <desc id="desc">从 GitHub 发现插件，将仓库地址发送到新 DSH 会话，由智能体审计后安装并验证。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10182b"/>
+      <stop offset="1" stop-color="#080b12"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0 0l12 6-12 6z" fill="#7770ff"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="360" rx="30" fill="url(#bg)"/>
+  <text x="600" y="58" text-anchor="middle" fill="#f5f7fc" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" font-size="28" font-weight="700">从发现到安装：交给智能体审计，而不是直接执行陌生代码</text>
+
+  <g fill="none" stroke="#7770ff" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M270 190h72"/>
+    <path d="M558 190h72"/>
+    <path d="M846 190h72"/>
+  </g>
+
+  <g font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif">
+    <g transform="translate(54 108)">
+      <rect width="216" height="164" rx="22" fill="#192235" stroke="#344564" stroke-width="2"/>
+      <circle cx="108" cy="50" r="28" fill="#27395a"/>
+      <path d="M94 52c0-14 28-14 28 0s-28 14-28 0zm14-28v12m0 32v12M80 52h12m32 0h12" fill="none" stroke="#93b4ff" stroke-width="4" stroke-linecap="round"/>
+      <text x="108" y="110" text-anchor="middle" fill="#f1f4fa" font-size="21" font-weight="700">GitHub 搜索</text>
+      <text x="108" y="138" text-anchor="middle" fill="#9faabd" font-size="15">发现 DSH 相关仓库</text>
+    </g>
+    <g transform="translate(342 108)">
+      <rect width="216" height="164" rx="22" fill="#192235" stroke="#344564" stroke-width="2"/>
+      <circle cx="108" cy="50" r="28" fill="#342f66"/>
+      <g fill="none" stroke="#b1aaff" stroke-width="3"><rect x="91" y="33" width="13" height="13" rx="2"/><rect x="112" y="33" width="13" height="13" rx="2"/><rect x="91" y="54" width="13" height="13" rx="2"/><rect x="112" y="54" width="13" height="13" rx="2"/></g>
+      <text x="108" y="110" text-anchor="middle" fill="#f1f4fa" font-size="21" font-weight="700">选择插件</text>
+      <text x="108" y="138" text-anchor="middle" fill="#9faabd" font-size="15">截取仓库地址与简介</text>
+    </g>
+    <g transform="translate(630 108)">
+      <rect width="216" height="164" rx="22" fill="#192235" stroke="#344564" stroke-width="2"/>
+      <circle cx="108" cy="50" r="28" fill="#234a58"/>
+      <path d="M91 37h34v25H107l-11 10v-10h-5z" fill="none" stroke="#89e0ef" stroke-width="3" stroke-linejoin="round"/>
+      <text x="108" y="110" text-anchor="middle" fill="#f1f4fa" font-size="21" font-weight="700">新建 DSH 会话</text>
+      <text x="108" y="138" text-anchor="middle" fill="#9faabd" font-size="15">注入 fail-closed prompt</text>
+    </g>
+    <g transform="translate(918 108)">
+      <rect width="228" height="164" rx="22" fill="#192235" stroke="#4f6a49" stroke-width="2"/>
+      <circle cx="114" cy="50" r="28" fill="#274a32"/>
+      <path d="m98 51 11 11 21-25" fill="none" stroke="#8ce09c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="114" y="110" text-anchor="middle" fill="#f1f4fa" font-size="21" font-weight="700">审计、安装、验证</text>
+      <text x="114" y="138" text-anchor="middle" fill="#9faabd" font-size="15">结果保留在会话记录</text>
+    </g>
+  </g>
+</svg>

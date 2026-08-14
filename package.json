@@ -1,0 +1,15 @@
+{
+  "name": "dsh-plugin-market",
+  "version": "0.1.0",
+  "description": "DSH 插件市场：在主界面浏览 GitHub 上与 DSH 相关的插件，一键新建会话并让 DSH 内置智能体安装。",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "dsh": {
+    "kind": "dynamic-plugin",
+    "entry": {
+      "host": "src/host.js",
+      "client": "src/client.js"
+    }
+  }
+}

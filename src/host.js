@@ -1,7 +1,6 @@
 return {
   name: 'dsh-plugin-market-host',
   apply(ctx) {
-    const web = ctx.get('web')
     const agents = ctx.get('agents')
 
     function makeId() {
@@ -29,21 +28,56 @@ return {
       return lines.join('\n')
     }
 
-    harness.handle('market.search', async (args) => {
-      if (web === undefined) {
-        return { ok: false, error: 'web 服务不可用，无法访问 GitHub' }
+    // Fetch a public URL as text. Prefers ctx.web.fetch where a fetch provider
+    // is mounted; falls back to shell + curl.exe (works on Windows/pwsh hosts
+    // where dsh-web-fetch-http is not composed).
+    async function fetchText(url) {
+      const web = ctx.get('web')
+      if (web !== undefined) {
+        try {
+          const res = await web.fetch({ url: url })
+          if (res.statusCode === 200 && res.body && res.body.content) {
+            return { text: res.body.content }
+          }
+          if (res.statusCode !== 200) {
+            return { error: 'GitHub API 返回状态码 ' + res.statusCode }
+          }
+        } catch (e) {
+          // No usable fetch provider — fall through to the shell path.
+        }
       }
+      const shell = ctx.get('shell')
+      if (shell !== undefined) {
+        try {
+          const spec = shell.resolve({
+            command: 'curl.exe -sS --max-time 20 "' + url + '"',
+            timeoutMs: 25000,
+            stdoutMaxBytes: 300000,
+          })
+          const res = await shell.run(spec)
+          if (res.exitCode === 0 && res.stdout && res.stdout.text) {
+            return { text: res.stdout.text }
+          }
+          if (res.exitCode !== 0) {
+            const errText = res.stderr && res.stderr.text ? res.stderr.text.trim() : ''
+            return { error: 'curl 退出码 ' + res.exitCode + (errText ? '：' + errText.slice(0, 200) : '') }
+          }
+        } catch (e) {
+          // Fall through to the final error below.
+        }
+      }
+      return { error: '无法抓取 GitHub（web.fetch 与 shell/curl 均不可用）' }
+    }
+
+    harness.handle('market.search', async (args) => {
       const raw = args && args.query ? String(args.query).trim() : ''
       const query = raw || 'deepseek harness plugin'
       const url = 'https://api.github.com/search/repositories?q=' + encodeURIComponent(query) +
         '&sort=stars&order=desc&per_page=30'
+      const fetched = await fetchText(url)
+      if (fetched.error) return { ok: false, error: fetched.error }
       try {
-        const res = await web.fetch({ url: url })
-        if (res.statusCode !== 200) {
-          return { ok: false, error: 'GitHub API 返回状态码 ' + res.statusCode }
-        }
-        const text = res.body && res.body.content ? res.body.content : ''
-        const json = JSON.parse(text)
+        const json = JSON.parse(fetched.text)
         const items = (json.items || []).map((r) => ({
           fullName: r.full_name || '',
           name: r.name || '',
@@ -57,7 +91,7 @@ return {
         }))
         return { ok: true, query: query, total: json.total_count || 0, items: items }
       } catch (e) {
-        return { ok: false, error: '搜索失败：' + String(e && e.message ? e.message : e) }
+        return { ok: false, error: '解析 GitHub 返回失败：' + String(e && e.message ? e.message : e) }
       }
     })
 

@@ -1,0 +1,5 @@
+# Persistent DSH plugin-market bundle. The Host row is intentionally small;
+# its package declaration lets dsh-client-modules discover ./client.
+- insert:
+    - id: plugin-market
+      name: '@hydrogenoxide18/dsh-plugin-market'

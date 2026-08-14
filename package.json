@@ -1,15 +1,82 @@
 {
-  "name": "dsh-plugin-market",
-  "version": "0.1.0",
-  "description": "DSH 插件市场：在主界面浏览 GitHub 上与 DSH 相关的插件，一键新建会话并让 DSH 内置智能体安装。",
-  "type": "module",
-  "private": true,
+  "name": "@hydrogenoxide18/dsh-plugin-market",
+  "version": "0.2.0",
+  "description": "Persistent plugin marketplace for DeepSeek Harness: discover GitHub plugins and hand installation to a new DSH agent session.",
+  "author": "Zhen-WushuiLingchun",
   "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/client.js.map",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
   "dsh": {
-    "kind": "dynamic-plugin",
-    "entry": {
-      "host": "src/host.js",
-      "client": "src/client.js"
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zhen-WushuiLingchun/dsh-plugin-market.git"
+  },
+  "homepage": "https://github.com/Zhen-WushuiLingchun/dsh-plugin-market#readme",
+  "bugs": {
+    "url": "https://github.com/Zhen-WushuiLingchun/dsh-plugin-market/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "plugin-market",
+    "github"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-client-runtime": ">=0.1.0-rc.5 <0.2.0",
+    "react": ">=18 <20"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-client-runtime": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "react": "^18.3.1",
+    "tsdown": "^0.22.14"
+  },
+  "scripts": {
+    "prebuild": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
+    "build": "tsdown --config tsdown.config.mjs",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

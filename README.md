@@ -1,34 +1,58 @@
-# dsh-plugin-market
+# DSH 插件市场
 
-DSH 插件市场：在主界面侧栏底部加一个「插件市场」入口，打开后浏览 GitHub 上与 DSH（DeepSeek Harness）相关的插件；看中某个插件点「安装」，就会新建一个会话并把「配置 prompt + 仓库地址」交给 DSH 内置智能体去安装。
+面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web GUI 的持久化 Cordis 插件市场。它在“工作区”标题右侧、搜索/筛选/添加工作区之后放置一个 VS Code 风格的扩展图标，点击后从 GitHub 搜索 DSH 插件。
 
-## 定位
+选择仓库并点击“安装”后，市场不会自行执行陌生仓库代码。它会在当前工作区创建一个新会话，把仓库地址、简介和一段 fail-closed 安装提示发送给 DSH 智能体，由智能体先审计 README 和插件结构，再执行并验证安装。
 
-市场只做**发现 + 交接**，不自己执行安装。原因：DSH 插件没有统一的"一键安装器"，安装本质是"克隆仓库 → 读懂 README → 写进 host composition 或作为 agent preset"，这正该由 DSH 智能体完成。
+## 安装
+
+从 npm registry 安装到 Web profile：
+
+```powershell
+pnpm dsh plugin --profile web add @hydrogenoxide18/dsh-plugin-market
+```
+
+安装只修改 `$DSH_HOME/profiles/web` 的依赖和 bundle 列表。验证组合：
+
+```powershell
+pnpm dsh --profile web --dump-config
+```
+
+随后重启 `dsh web`。刷新或新开的 GUI 页面中，“工作区”标题行最右侧应出现“插件市场”图标。
+
+卸载：
+
+```powershell
+pnpm dsh plugin --profile web remove @hydrogenoxide18/dsh-plugin-market
+```
+
+## 为什么发布到 npm
+
+npm 包内已经包含预构建的 `lib/client.js`。profile 从 registry 安装时不需要运行构建脚本，也不会创建指向另一个盘符的本地 `link:` 依赖，因此避开 Windows/pnpm 对跨盘本地路径处理不一致的问题。
+
+直接从 GitHub 安装的是源码 checkout；除非先构建并允许安装期脚本，否则不会产生浏览器 bundle。日常使用应优先安装 npm 包。
+
+## 持久化边界
+
+- `cordis_define` / `cordis_run` 创建的动态插件存在于当前 Host 进程内，重启即消失。
+- 本包声明 `dsh.bundle`，通过 `dsh plugin --profile web add` 进入 profile manifest；重启后由 Loader 再次挂载，因此常驻。
+- 市场本身不保存搜索词、结果或仓库代码。搜索结果只存在于面板内存；安装状态保留在新建的 DSH 会话日志里。
 
 ## 结构
 
-- `src/host.js` —— Host 半段：GitHub 搜索 RPC（`market.search`）+ 安装指令投递 RPC（`market.send`）。
-- `src/client.js` —— Client 半段：侧栏入口按钮（`sidebar.footer.action`）+ 市场面板（`shell.overlay`）。
+- `src/index.js`：Host Loader 占位行，让 Client 模块表发现浏览器半段。
+- `src/client.js`：市场入口、面板、GitHub Search 和新会话 prompt 投递。
+- `cordis.patch.yml`：插入 `plugin-market` 组合行。
+- `tsdown.config.mjs`：生成 DSH lazy-CJS 浏览器 bundle。
 
-## 交互流程（安装）
+当前 DSH 尚未公开“工作区标题动作” Slot。因此入口使用受 Cordis effect 生命周期管理的 DOM 适配器，锚定原生“搜索会话”动作组；侧栏重渲染时自动重挂，插件卸载时恢复原宽度并删除按钮。市场面板仍通过正式的 `shell.overlay` Slot 注入。
 
-1. 用户在面板点「安装」。
-2. 客户端用原生 `ctx.workspaces.connectWorkspace(workspaceId)` 新建/复用空白会话并打开（复用原生创建流程，preset 组合、workspace 挂载、模型选择全部走官方路径）。
-3. 客户端调 Host `market.send`，Host 通过 `agent.followup()` 把「配置 prompt + 仓库地址」注入为新会话首条消息。
-4. 该会话的智能体立刻开始安装；面板自动关闭。
-5. 若自动注入失败（如会话 agent 未上线），回退为把 prompt 复制到剪贴板，提示用户粘贴发送。
+## 开发验证
 
-## 发现源
+```powershell
+npm install
+npm test
+npm pack --dry-run
+```
 
-GitHub Search API：`https://api.github.com/search/repositories?q=<query>&sort=stars&order=desc&per_page=30`
-
-默认查询 `deepseek-harness OR dsh-plugin OR "dsh" plugin`，面板顶部可自定义关键词。未鉴权访问限流 10 次/分钟（搜索）。
-
-## 以动态插件方式运行（当前会话）
-
-用 DSH 的 `cordis_define` / `cordis_run`，把 `src/host.js`、`src/client.js` 的内容分别作为 `code.host`、`code.client` 内联即可（两个文件的内容就是函数体，以 `return {` 开头）。
-
-## 持久化安装（跨会话）
-
-动态插件是会话级的。要让市场常驻，可把这个项目的 Host/Client 逻辑改造成 host composition 的一行（或一个 plugin 包），并挂载到合适的位置——见 `README` 的"交接"说明，实际接入请参照该仓库的安装说明。
+`npm test` 会构建 Host/Client 产物，并验证标题动作定位、按钮挂载/清理、安装 prompt 和客户端 bundle 注册格式。

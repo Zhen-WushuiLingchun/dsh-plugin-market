@@ -29,11 +29,25 @@ return {
 
     const store = createStore({ open: false })
 
+    function extIcon() {
+      return React.createElement('svg', {
+        width: '15', height: '15', viewBox: '0 0 16 16',
+        fill: 'currentColor', 'aria-hidden': 'true',
+      },
+        React.createElement('rect', { x: '1', y: '1', width: '6', height: '6', rx: '1.5' }),
+        React.createElement('rect', { x: '9', y: '1', width: '6', height: '6', rx: '1.5' }),
+        React.createElement('rect', { x: '1', y: '9', width: '6', height: '6', rx: '1.5' }),
+        React.createElement('rect', { x: '9', y: '9', width: '6', height: '6', rx: '1.5' }),
+      )
+    }
+
     styles.insert(`
-      .dsh-market-trigger{display:inline-flex;align-items:center;gap:6px;border:none;background:transparent;color:inherit;cursor:pointer;padding:6px 8px;border-radius:6px;font-size:13px}
-      .dsh-market-trigger:hover{background:rgba(127,127,127,.16)}
-      .dsh-market-trigger-icon{font-size:16px;line-height:1;display:inline-flex;align-items:center}
-      .dsh-market-trigger-label{white-space:nowrap}
+      .dsh-market-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:6px 14px;margin:0 2px 4px;box-sizing:border-box;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-button-elevated-fill);color:var(--dsw-alias-label-primary);font-size:13px;font-weight:500;cursor:pointer}
+      .dsh-market-trigger:hover{background:var(--dsw-alias-button-floating-hover)}
+      .dsh-market-trigger-icon{display:inline-flex;align-items:center;line-height:1}
+      .dsh-market-trigger-label{white-space:nowrap;overflow:hidden}
+      .dsh-market-trigger-rail{width:36px;height:36px;padding:0;margin:0 0 4px;border-color:transparent;background:transparent}
+      .dsh-market-trigger-rail:hover{background:var(--dsw-alias-interactive-bg-hover)}
       .dsh-market-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:1200;display:flex;justify-content:flex-end;pointer-events:auto}
       .dsh-market-panel{position:relative;width:400px;max-width:92vw;height:100%;background:#1e1f24;color:#e8eaed;display:flex;flex-direction:column;box-shadow:-6px 0 28px rgba(0,0,0,.45);font-size:13px}
       .dsh-market-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -179,7 +193,7 @@ return {
         React.createElement('button', {
           className: 'dsh-market-close', type: 'button', title: '关闭',
           onClick: () => store.set({ open: false }),
-        }, '\u00d7'),
+        }, '×'),
       )
 
       const search = React.createElement('form', {
@@ -188,12 +202,12 @@ return {
       },
         React.createElement('input', {
           className: 'dsh-market-search-input', type: 'text',
-          placeholder: '搜索 GitHub 仓库，例如 deepseek harness plugin \u2026',
+          placeholder: '搜索 GitHub 仓库，例如 deepseek harness plugin …',
           value: query,
           onChange: (e) => setQuery(e.target.value),
         }),
         React.createElement('button', { className: 'dsh-market-search-btn', type: 'submit', disabled: loading },
-          loading ? '搜索中\u2026' : '搜索'),
+          loading ? '搜索中…' : '搜索'),
       )
 
       let body
@@ -203,7 +217,7 @@ return {
           React.createElement('div', { className: 'dsh-market-hint' }, '请确认当前环境能访问 api.github.com，或更换搜索词。'),
         )
       } else if (loading) {
-        body = React.createElement('div', { className: 'dsh-market-state' }, '正在从 GitHub 搜索\u2026')
+        body = React.createElement('div', { className: 'dsh-market-state' }, '正在从 GitHub 搜索…')
       } else if (items.length === 0) {
         body = React.createElement('div', { className: 'dsh-market-state' },
           React.createElement('div', null, '没有找到相关插件。'),
@@ -217,7 +231,7 @@ return {
             React.createElement('div', { className: 'dsh-market-item-name' }, item.fullName || item.name),
             React.createElement('div', { className: 'dsh-market-item-desc' }, item.description || '（无简介）'),
             React.createElement('div', { className: 'dsh-market-item-meta' },
-              '\u2b50 ' + item.stars + (item.language ? ' \u00b7 ' + item.language : '')),
+              '★ ' + item.stars + (item.language ? ' · ' + item.language : '')),
             React.createElement('div', { className: 'dsh-market-item-actions' },
               React.createElement('a', {
                 className: 'dsh-market-link', href: item.htmlUrl,
@@ -227,7 +241,7 @@ return {
                 className: 'dsh-market-install', type: 'button',
                 disabled: installing === item.fullName,
                 onClick: () => install(item),
-              }, installing === item.fullName ? '处理中\u2026' : '安装'),
+              }, installing === item.fullName ? '处理中…' : '安装'),
             ),
           )),
         )
@@ -256,13 +270,17 @@ return {
 
     slots.inject('sidebar.footer.action', () => slots.register(
       { name: 'sidebar.footer.action', id: 'dsh-market', order: 50 },
-      (props) => React.createElement('button', {
-        className: 'dsh-market-trigger', type: 'button', title: '插件市场', 'aria-label': '插件市场',
-        onClick: () => store.set({ open: !store.get().open }),
+      (props) => {
+        const wide = props && props.wide
+        return React.createElement('button', {
+          className: wide ? 'dsh-market-trigger' : 'dsh-market-trigger dsh-market-trigger-rail',
+          type: 'button', title: '插件市场', 'aria-label': '插件市场',
+          onClick: () => store.set({ open: !store.get().open }),
+        },
+          React.createElement('span', { className: 'dsh-market-trigger-icon' }, extIcon()),
+          wide ? React.createElement('span', { className: 'dsh-market-trigger-label' }, '插件市场') : null,
+        )
       },
-        React.createElement('span', { className: 'dsh-market-trigger-icon' }, '\ud83e\udde9'),
-        props && props.wide ? React.createElement('span', { className: 'dsh-market-trigger-label' }, '插件市场') : null,
-      ),
     ))
   },
 }

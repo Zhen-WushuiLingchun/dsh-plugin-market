@@ -39,6 +39,7 @@
       <text x="20" y="32" fill="#f1f4fa" font-size="20" font-weight="700">deepseek-ai/deepseek-harness</text>
       <text x="20" y="60" fill="#b8c0ce" font-size="16">DeepSeek Harness: Everything is a Plugin.</text>
       <text x="20" y="88" fill="#8d97aa" font-size="15">★ 89k · TypeScript</text>
+      <text x="391" y="66" fill="#8eb4ff" font-size="15" font-weight="600">预览</text>
       <rect x="466" y="40" width="72" height="40" rx="10" fill="#273b63" stroke="#4f83e6"/>
       <text x="502" y="66" text-anchor="middle" fill="#e7efff" font-size="16" font-weight="600">安装</text>
     </g>
@@ -47,6 +48,7 @@
       <text x="20" y="32" fill="#f1f4fa" font-size="20" font-weight="700">zhu1090093659/dsh-web-ui</text>
       <text x="20" y="60" fill="#b8c0ce" font-size="16">Plugin and skin collection for DeepSeek Harness.</text>
       <text x="20" y="88" fill="#8d97aa" font-size="15">★ 1.6k · TypeScript</text>
+      <text x="391" y="66" fill="#8eb4ff" font-size="15" font-weight="600">预览</text>
       <rect x="466" y="40" width="72" height="40" rx="10" fill="#273b63" stroke="#4f83e6"/>
       <text x="502" y="66" text-anchor="middle" fill="#e7efff" font-size="16" font-weight="600">安装</text>
     </g>
@@ -55,6 +57,7 @@
       <text x="20" y="32" fill="#f1f4fa" font-size="20" font-weight="700">liustack/modlens</text>
       <text x="20" y="60" fill="#b8c0ce" font-size="16">Vision bridge for DeepSeek Harness agents.</text>
       <text x="20" y="88" fill="#8d97aa" font-size="15">★ 1.1k · TypeScript</text>
+      <text x="391" y="66" fill="#8eb4ff" font-size="15" font-weight="600">预览</text>
       <rect x="466" y="40" width="72" height="40" rx="10" fill="#273b63" stroke="#4f83e6"/>
       <text x="502" y="66" text-anchor="middle" fill="#e7efff" font-size="16" font-weight="600">安装</text>
     </g>

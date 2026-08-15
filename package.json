@@ -1,6 +1,6 @@
 {
   "name": "@hydrogenoxide18/dsh-plugin-market",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Persistent plugin marketplace for DeepSeek Harness: discover GitHub plugins and hand installation to a new DSH agent session.",
   "author": "Zhen-WushuiLingchun",
   "license": "MIT",

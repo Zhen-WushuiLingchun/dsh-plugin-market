@@ -13,9 +13,13 @@
 
 ![工作区标题栏中的插件市场入口](https://raw.githubusercontent.com/Zhen-WushuiLingchun/dsh-plugin-market/main/docs/images/workspace-entry.svg)
 
-面板直接搜索 GitHub 仓库，并展示简介、Star 数、语言和安装入口。
+面板直接搜索 GitHub 仓库，并展示简介、Star 数、语言、预览和安装入口。
 
 ![插件市场搜索面板](https://raw.githubusercontent.com/Zhen-WushuiLingchun/dsh-plugin-market/main/docs/images/market-panel.svg)
+
+点击仓库名称或“预览”后，会在同一个右侧抽屉中读取仓库元数据与 README；不跳离 DSH。详情页保留 GitHub/安装入口，点“返回插件市场”会恢复原搜索结果和列表滚动位置。
+
+![插件市场中的 GitHub 仓库预览](https://raw.githubusercontent.com/Zhen-WushuiLingchun/dsh-plugin-market/main/docs/images/repository-preview.svg)
 
 ## 安装工作流
 
@@ -55,12 +59,12 @@ npm 包内已经包含预构建的 `lib/client.js`。profile 从 registry 安装
 
 - `cordis_define` / `cordis_run` 创建的动态插件存在于当前 Host 进程内，重启即消失。
 - 本包声明 `dsh.bundle`，通过 `dsh plugin --profile web add` 进入 profile manifest；重启后由 Loader 再次挂载，因此常驻。
-- 市场本身不保存搜索词、结果或仓库代码。搜索结果只存在于面板内存；安装状态保留在新建的 DSH 会话日志里。
+- 市场本身不把搜索词、结果、README 或仓库代码写入磁盘。搜索结果和仓库预览只存在于面板内存；安装状态保留在新建的 DSH 会话日志里。
 
 ## 结构
 
 - `src/index.js`：Host Loader 占位行，让 Client 模块表发现浏览器半段。
-- `src/client.js`：市场入口、面板、GitHub Search 和新会话 prompt 投递。
+- `src/client.js`：市场入口、GitHub Search/仓库预览、安全 README 渲染和新会话 prompt 投递。
 - `cordis.patch.yml`：插入 `plugin-market` 组合行。
 - `tsdown.config.mjs`：生成 DSH lazy-CJS 浏览器 bundle。
 
@@ -74,4 +78,4 @@ npm test
 npm pack --dry-run
 ```
 
-`npm test` 会构建 Host/Client 产物，并验证标题动作定位、按钮挂载/清理、安装 prompt 和客户端 bundle 注册格式。
+`npm test` 会构建 Host/Client 产物，并验证标题动作定位、按钮挂载/清理、安装 prompt、仓库详情规范化、README 解码/安全链接处理和客户端 bundle 注册格式。

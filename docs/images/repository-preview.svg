@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" role="img" aria-labelledby="title desc">
+  <title id="title">DSH 插件市场仓库预览</title>
+  <desc id="desc">插件市场在同一右侧抽屉中显示 GitHub 仓库信息、主题、统计和 README，并提供返回插件市场按钮。</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1222"/>
+      <stop offset="1" stop-color="#05070c"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2029"/>
+      <stop offset="1" stop-color="#151820"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="760" rx="30" fill="url(#page)"/>
+  <path d="M0 582C186 450 338 686 520 532S816 281 1100 402V760H0Z" fill="#263f80" opacity=".22"/>
+  <g opacity=".52" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif">
+    <text x="58" y="82" fill="#dce3f2" font-size="24" font-weight="600">工作区</text>
+    <rect x="42" y="110" width="380" height="58" rx="14" fill="#252b38"/>
+    <rect x="42" y="187" width="380" height="46" rx="12" fill="#151b27"/>
+    <rect x="42" y="247" width="330" height="20" rx="10" fill="#2b3343"/>
+    <rect x="42" y="286" width="360" height="20" rx="10" fill="#222a38"/>
+    <rect x="42" y="325" width="310" height="20" rx="10" fill="#222a38"/>
+  </g>
+
+  <rect x="460" width="640" height="760" rx="0 30 30 0" fill="url(#panel)" stroke="#363b48"/>
+  <g font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif">
+    <text x="500" y="52" fill="#90b5ff" font-size="17" font-weight="600">← 返回插件市场</text>
+    <text x="500" y="83" fill="#f7f8fb" font-size="25" font-weight="700">项目预览</text>
+    <text x="500" y="108" fill="#929cad" font-size="15">deepseek-ai/deepseek-harness</text>
+    <path d="M1045 42l22 22m0-22-22 22" stroke="#a8b0be" stroke-width="3" stroke-linecap="round"/>
+    <line x1="460" y1="130" x2="1100" y2="130" stroke="#363b48"/>
+
+    <text x="500" y="177" fill="#f5f7fb" font-size="24" font-weight="700">deepseek-ai/deepseek-harness</text>
+    <text x="500" y="207" fill="#bac2cf" font-size="17">DeepSeek Harness: Everything is a Plugin.</text>
+    <rect x="500" y="228" width="132" height="42" rx="10" fill="#273b63" stroke="#4f83e6"/>
+    <text x="566" y="255" text-anchor="middle" fill="#e7efff" font-size="15" font-weight="600">GitHub 打开 ↗</text>
+    <rect x="646" y="228" width="90" height="42" rx="10" fill="#3979e8"/>
+    <text x="691" y="255" text-anchor="middle" fill="white" font-size="16" font-weight="600">安装</text>
+
+    <g transform="translate(500 294)">
+      <rect width="172" height="70" rx="12" fill="#10131a" stroke="#353b49"/>
+      <text x="18" y="30" fill="#f2f5fa" font-size="18" font-weight="700">★ 102,314</text>
+      <text x="18" y="53" fill="#8994a7" font-size="13">Stars</text>
+      <rect x="184" width="172" height="70" rx="12" fill="#10131a" stroke="#353b49"/>
+      <text x="202" y="30" fill="#f2f5fa" font-size="18" font-weight="700">⑂ 8,216</text>
+      <text x="202" y="53" fill="#8994a7" font-size="13">Forks</text>
+      <rect x="368" width="172" height="70" rx="12" fill="#10131a" stroke="#353b49"/>
+      <text x="386" y="30" fill="#f2f5fa" font-size="18" font-weight="700">◉ 318</text>
+      <text x="386" y="53" fill="#8994a7" font-size="13">Issues</text>
+    </g>
+
+    <text x="500" y="397" fill="#aab3c2" font-size="14">语言 TypeScript　 默认分支 main　 许可证 MIT　 更新于 2026年8月</text>
+    <g font-size="13" fill="#91b5ff">
+      <rect x="500" y="417" width="150" height="30" rx="15" fill="#263758"/><text x="575" y="437" text-anchor="middle"># deepseek-harness</text>
+      <rect x="660" y="417" width="86" height="30" rx="15" fill="#263758"/><text x="703" y="437" text-anchor="middle"># agent</text>
+      <rect x="756" y="417" width="92" height="30" rx="15" fill="#263758"/><text x="802" y="437" text-anchor="middle"># plugins</text>
+    </g>
+
+    <text x="500" y="493" fill="#f1f3f7" font-size="14" font-weight="700" letter-spacing="1.6">README</text>
+    <line x1="583" y1="488" x2="1058" y2="488" stroke="#363b48"/>
+    <text x="500" y="535" fill="#f4f6fa" font-size="24" font-weight="700">DeepSeek Harness</text>
+    <line x1="500" y1="550" x2="1058" y2="550" stroke="#363b48"/>
+    <text x="500" y="584" fill="#c0c7d2" font-size="16">A general-purpose agent harness with a composable plugin system.</text>
+    <text x="500" y="620" fill="#f0f2f6" font-size="18" font-weight="700">Features</text>
+    <text x="518" y="650" fill="#bdc5d1" font-size="15">• Cordis-based composition and lifecycle management</text>
+    <text x="518" y="678" fill="#bdc5d1" font-size="15">• Host and Web Client plugin extension points</text>
+    <rect x="500" y="699" width="558" height="38" rx="8" fill="#10131a" stroke="#303644"/>
+    <text x="518" y="724" fill="#9dc1ff" font-family="Consolas,monospace" font-size="14">pnpm dsh plugin --profile web add &lt;package&gt;</text>
+  </g>
+</svg>

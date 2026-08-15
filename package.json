@@ -16,6 +16,7 @@
     "lib/index.js",
     "lib/client.js",
     "lib/client.js.map",
+    "scripts/cdp-smoke.mjs",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
@@ -72,6 +73,7 @@
   "scripts": {
     "prebuild": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
     "build": "tsdown --config tsdown.config.mjs",
+    "test:cdp": "node scripts/cdp-smoke.mjs",
     "test": "npm run build && node --test",
     "prepublishOnly": "npm test"
   },

@@ -79,3 +79,12 @@ npm pack --dry-run
 ```
 
 `npm test` 会构建 Host/Client 产物，并验证标题动作定位、按钮挂载/清理、安装 prompt、仓库详情规范化、README 解码/安全链接处理和客户端 bundle 注册格式。
+
+需要对正在运行的 DSH Desktop 做低开销 UI 回归时，可临时以 `--remote-debugging-port=9333 --remote-debugging-address=127.0.0.1` 启动桌面壳，然后运行：
+
+```powershell
+$env:DSH_CDP_PORT = '9333'
+npm run test:cdp
+```
+
+该脚本直接使用 Chrome DevTools Protocol：通过 `Input.insertText` 验证搜索框，读取列表/详情 DOM，并确认“返回插件市场”会恢复查询、结果与滚动位置；不截图，也不采集无障碍树。测试结束后应关闭临时调试端口并正常重启桌面壳。

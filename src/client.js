@@ -8,6 +8,8 @@ export const inject = ['slots', 'sessions', 'workspaces']
 const PACKAGE_ID = '@hydrogenoxide18/dsh-plugin-market'
 const DEFAULT_QUERY = 'deepseek harness plugin'
 const SEARCH_LABEL = /^(搜索会话|Search sessions)$/
+const WORKSPACE_SECTION_LABEL = /^(工作区|会话|Workspaces|Sessions)$/
+const ADD_WORKSPACE_LABEL = /^(添加工作区|Add workspace)$/i
 const GITHUB_API_ACCEPT = 'application/vnd.github+json'
 const README_LIMIT = 250_000
 const GITHUB_IMAGE_HOSTS = new Set([
@@ -150,11 +152,20 @@ export function findWorkspaceActionBar(root = document) {
   if (!searchButton) return null
   let node = searchButton.parentElement
   while (node?.parentElement) {
-    const sibling = node.nextElementSibling
-    if (sibling && typeof sibling.querySelector === 'function' && sibling.querySelector('button')) {
-      return { actionBar: sibling, searchButton }
+    const parent = node.parentElement
+    const children = Array.from(parent.children)
+    const hasWorkspaceLabel = children.some(child => WORKSPACE_SECTION_LABEL.test(child.textContent?.trim() || ''))
+    if (hasWorkspaceLabel) {
+      const nodeIndex = children.indexOf(node)
+      const candidates = children.slice(nodeIndex + 1)
+        .filter(candidate => typeof candidate.querySelector === 'function')
+      const nativeActionBar = candidates.find(candidate => Array.from(candidate.querySelectorAll('button[aria-label]'))
+        .some(button => ADD_WORKSPACE_LABEL.test(button.getAttribute('aria-label') || '')))
+      const legacyActionBar = candidates.find(candidate => candidate.querySelector('button'))
+      const actionBar = nativeActionBar ?? legacyActionBar
+      return actionBar ? { actionBar, searchButton } : null
     }
-    node = node.parentElement
+    node = parent
   }
   return null
 }
@@ -191,10 +202,13 @@ export function mountWorkspaceTrigger(store, root = document) {
     target.actionBar.append(button)
 
     const previousMaxWidth = target.actionBar.style.maxWidth
+    const inlineWidth = /^(\d+(?:\.\d+)?)px$/.exec(previousMaxWidth)
+    const expandedWidth = inlineWidth ? `${Number(inlineWidth[1]) + 32}px` : null
     const syncWidth = () => {
+      if (expandedWidth === null) return
       target.actionBar.style.maxWidth = target.searchButton.getAttribute('aria-expanded') === 'true'
         ? '0px'
-        : '92px'
+        : expandedWidth
     }
     const searchObserver = new Observer(syncWidth)
     searchObserver.observe(target.searchButton, { attributes: true, attributeFilter: ['aria-expanded'] })
@@ -543,6 +557,22 @@ function resolveWorkspaceId(currentSessionId, workspaceItems, recentWorkspaceId)
   return recentWorkspaceId
 }
 
+export async function handoffInstallation({
+  item, currentSessionId, workspaceItems, recentWorkspaceId, workspaces, sessions,
+}) {
+  const prompt = buildInstallPrompt(item)
+  const workspaceId = resolveWorkspaceId(currentSessionId, workspaceItems, recentWorkspaceId)
+  if (!workspaceId) throw new Error('没有可用工作区，无法新建会话')
+  const sessionId = await workspaces.connectWorkspace(workspaceId)
+  sessions.open(sessionId)
+  const scope = sessions.scope(sessionId)
+  const session = scope ? sessions.sessionOf(scope) : undefined
+  if (!session) throw new Error('新会话尚未就绪')
+  const result = await session.prompt([{ type: 'text', text: prompt }], 'queue')
+  if (!result.ok) throw new Error(result.error?.message || result.error?.code || '投递被拒绝')
+  return { sessionId, prompt }
+}
+
 function MarketPanel({ store, sessions, workspaces, useSessions, useWorkspaces }) {
   const state = useStore(store)
   const [query, setQuery] = React.useState('')
@@ -639,15 +669,9 @@ function MarketPanel({ store, sessions, workspaces, useSessions, useWorkspaces }
     setNotice(null)
     const prompt = buildInstallPrompt(item)
     try {
-      const workspaceId = resolveWorkspaceId(currentSessionId, workspaceItems, recentWorkspaceId)
-      if (!workspaceId) throw new Error('没有可用工作区，无法新建会话')
-      const sessionId = await workspaces.connectWorkspace(workspaceId)
-      sessions.open(sessionId)
-      const scope = sessions.scope(sessionId)
-      const session = scope ? sessions.sessionOf(scope) : undefined
-      if (!session) throw new Error('新会话尚未就绪')
-      const result = await session.prompt([{ type: 'text', text: prompt }], 'queue')
-      if (!result.ok) throw new Error(result.error?.message || result.error?.code || '投递被拒绝')
+      await handoffInstallation({
+        item, currentSessionId, workspaceItems, recentWorkspaceId, workspaces, sessions,
+      })
       store.set({ open: false })
     } catch (reason) {
       copyPrompt(prompt)

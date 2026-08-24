@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom'
 import React from 'react'
 import {
   buildInstallPrompt, fetchRepositoryPreview, findWorkspaceActionBar,
-  mountWorkspaceTrigger, normalizeRepositoryDetail, parseMarkdownBlocks,
+  handoffInstallation, mountWorkspaceTrigger, normalizeRepositoryDetail, parseMarkdownBlocks,
   repositoryApiPath, resolveReadmeUrl,
 } from '../src/client.js'
 
@@ -19,10 +19,51 @@ function workspaceDocument() {
   </body></html>`).window.document
 }
 
+function rc2WorkspaceDocument() {
+  return new JSDOM(`<!doctype html><html><head></head><body>
+    <section class="workspace-section">
+      <div class="section-header">
+        <span class="section-label">工作区</span>
+        <div class="search-slot">
+          <div class="search-root">
+            <span class="tooltip"><button aria-label="搜索会话" aria-expanded="false"></button></span>
+            <input placeholder="搜索会话" />
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="tooltip"><button aria-label="视图选项"></button></span>
+          <span class="tooltip"><button aria-label="添加工作区"></button></span>
+        </div>
+        <div class="workspace-picker"><button aria-label="新建文件夹"></button></div>
+      </div>
+    </section>
+  </body></html>`).window.document
+}
+
 test('finds the native action group immediately after workspace search', () => {
   const document = workspaceDocument()
   const found = findWorkspaceActionBar(document)
   assert.equal(found?.actionBar.className, 'actions')
+})
+
+test('finds the rc.2 workspace action group by its native add-workspace action', () => {
+  const document = rc2WorkspaceDocument()
+  const found = findWorkspaceActionBar(document)
+  assert.equal(found?.actionBar.className, 'header-actions')
+  assert.equal(found?.searchButton.getAttribute('aria-label'), '搜索会话')
+})
+
+test('does not escape the workspace header or select an unrelated button group', () => {
+  const document = new JSDOM(`<!doctype html><html><body>
+    <section>
+      <div class="section-header">
+        <div class="search-slot"><button aria-label="Search sessions" aria-expanded="false"></button></div>
+        <div class="unrelated-actions"><button aria-label="Dismiss"></button></div>
+      </div>
+      <div class="outside-actions"><button aria-label="Add workspace"></button></div>
+    </section>
+  </body></html>`).window.document
+  assert.equal(findWorkspaceActionBar(document), null)
 })
 
 test('mounts a fourth header icon, toggles the store, and cleans up', () => {
@@ -41,6 +82,18 @@ test('mounts a fourth header icon, toggles the store, and cleans up', () => {
   assert.equal(document.querySelector('.actions')?.style.maxWidth, '60px')
 })
 
+test('mounts into the rc.2 header without overriding class-driven width', () => {
+  const document = rc2WorkspaceDocument()
+  let state = { open: false }
+  const store = { get: () => state, set: next => { state = next } }
+  const dispose = mountWorkspaceTrigger(store, document)
+  const actionBar = document.querySelector('.header-actions')
+  assert.equal(actionBar?.querySelector('#dsh-market-workspace-trigger')?.getAttribute('aria-label'), '插件市场')
+  assert.equal(actionBar?.style.maxWidth, '')
+  dispose()
+  assert.equal(actionBar?.style.maxWidth, '')
+})
+
 test('installation prompt carries the exact repository and fail-closed rules', () => {
   const prompt = buildInstallPrompt({
     htmlUrl: 'https://github.com/example/plugin',
@@ -50,6 +103,46 @@ test('installation prompt carries the exact repository and fail-closed rules', (
   assert.match(prompt, /https:\/\/github\.com\/example\/plugin/)
   assert.match(prompt, /profile web/)
   assert.match(prompt, /不要臆造/)
+})
+
+test('hands installation to a new rc.2 session through the stable runtime services', async () => {
+  const calls = []
+  const scope = { id: 'scope-session-new' }
+  const session = {
+    prompt: async (content, mode) => {
+      calls.push(['prompt', content, mode])
+      return { ok: true }
+    },
+  }
+  const result = await handoffInstallation({
+    item: { fullName: 'example/plugin', htmlUrl: 'https://github.com/example/plugin' },
+    currentSessionId: 'session-current',
+    workspaceItems: [{ workspaceId: 'workspace-1', sessionIds: ['session-current'] }],
+    recentWorkspaceId: null,
+    workspaces: {
+      connectWorkspace: async (workspaceId) => {
+        calls.push(['connectWorkspace', workspaceId])
+        return 'session-new'
+      },
+    },
+    sessions: {
+      open: (sessionId) => { calls.push(['open', sessionId]) },
+      scope: (sessionId) => {
+        calls.push(['scope', sessionId])
+        return scope
+      },
+      sessionOf: (value) => {
+        calls.push(['sessionOf', value])
+        return session
+      },
+    },
+  })
+  assert.equal(result.sessionId, 'session-new')
+  assert.match(result.prompt, /https:\/\/github\.com\/example\/plugin/)
+  assert.deepEqual(calls.map(call => call[0]), [
+    'connectWorkspace', 'open', 'scope', 'sessionOf', 'prompt',
+  ])
+  assert.equal(calls.at(-1)[2], 'queue')
 })
 
 test('validates and encodes GitHub repository path segments', () => {
@@ -194,4 +287,16 @@ test('built client artifact registers through the DSH module loader', async () =
   })
   assert.equal(clientModule.name, 'dsh-plugin-market-client')
   assert.deepEqual(clientModule.inject, ['slots', 'sessions', 'workspaces'])
+})
+
+test('declares the rc.2 sidebar composition edge alongside legacy dependencies', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+  assert.deepEqual(pkg.dsh.client.inject, [
+    '@deepseek-ai/dsh-client-runtime',
+    '@deepseek-ai/dsh-client-ui-layout',
+    '@deepseek-ai/dsh-client-ui-sidebar',
+    '@deepseek-ai/dsh-client-ui-workspace',
+  ])
+  assert.equal(pkg.version, '0.4.0')
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-client-ui-sidebar'], '>=0.1.1-rc.2 <0.2.0')
 })

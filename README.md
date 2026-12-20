@@ -1,7 +1,7 @@
 # DSH 插件市场
 
 [![npm version](https://img.shields.io/npm/v/%40hydrogenoxide18%2Fdsh-plugin-market?color=6c63ff)](https://www.npmjs.com/package/@hydrogenoxide18/dsh-plugin-market)
-[![GitHub license](https://img.shields.io/github/license/Zhen-WushuiLingchun/dsh-plugin-market)](./LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web GUI 的持久化 Cordis 插件市场。它在“工作区”标题右侧、搜索/筛选/添加工作区之后放置一个 VS Code 风格的扩展图标，点击后从 GitHub 搜索 DSH 插件。
 

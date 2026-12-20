@@ -49,7 +49,7 @@
       <text x="386" y="53" fill="#8994a7" font-size="13">Issues</text>
     </g>
 
-    <text x="500" y="397" fill="#aab3c2" font-size="14">语言 TypeScript　 默认分支 main　 许可证 MIT　 更新于 2026年8月</text>
+    <text x="500" y="397" fill="#aab3c2" font-size="14">语言 TypeScript　 默认分支 main　 许可证 MITNC-1.0　 更新于 2026年8月</text>
     <g font-size="13" fill="#91b5ff">
       <rect x="500" y="417" width="150" height="30" rx="15" fill="#263758"/><text x="575" y="437" text-anchor="middle"># deepseek-harness</text>
       <rect x="660" y="417" width="86" height="30" rx="15" fill="#263758"/><text x="703" y="437" text-anchor="middle"># agent</text>
